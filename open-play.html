@@ -1,124 +1,95 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1st Open Play | Pickle Piper Picked (Est. 2026) — Tagum City</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #F8FAFC; color: #1E293B; line-height: 1.6; }
-    a { text-decoration: none; }
-    .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+<style>
+  .ppp-wrap { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0F223D; color: #F8FAFC; border-radius: 16px; overflow: hidden; max-width: 960px; margin: 0 auto; line-height: 1.6; }
+  .ppp-wrap * { box-sizing: border-box; }
+  .ppp-nav { display: flex; justify-content: space-between; align-items: center; padding: 18px 24px; background: #091526; border-bottom: 1px solid rgba(163, 230, 53, 0.25); flex-wrap: wrap; gap: 12px; }
+  .ppp-brand { font-weight: 800; font-size: 18px; color: #FFFFFF; }
+  .ppp-brand span { color: #A3E635; }
+  .ppp-badge { background: rgba(163, 230, 53, 0.15); color: #A3E635; border: 1px solid #A3E635; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; text-transform: uppercase; }
+  .ppp-hero { padding: 48px 24px; text-align: center; background: linear-gradient(135deg, #0F223D 0%, #163A4A 60%, #1E6B52 100%); }
+  .ppp-hero h1 { font-size: 32px; font-weight: 900; margin: 12px 0 16px; color: #FFFFFF; line-height: 1.2; }
+  .ppp-hero h1 span { color: #A3E635; }
+  .ppp-hero p { max-width: 640px; margin: 0 auto 28px; color: #E2E8F0; font-size: 16px; }
+  .ppp-btn { background: #A3E635; color: #091526 !important; text-decoration: none !important; font-weight: 800; padding: 14px 28px; border-radius: 999px; display: inline-block; font-size: 15px; }
+  .ppp-section { padding: 40px 24px; }
+  .ppp-title { text-align: center; font-size: 24px; font-weight: 800; margin: 0 0 8px; color: #FFFFFF; }
+  .ppp-sub { text-align: center; color: #CBD5E1; margin: 0 0 28px; font-size: 15px; }
+  .ppp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+  .ppp-card { background: #152D4F; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 22px; }
+  .ppp-card h3 { margin: 8px 0; font-size: 18px; color: #A3E635; font-weight: 800; }
+  .ppp-card p { margin: 0; font-size: 14px; color: #E2E8F0; }
+  .ppp-fb-box { background: #1E6B52; margin: 0 24px 36px; padding: 32px 24px; border-radius: 16px; text-align: center; border: 1px solid #A3E635; }
+  .ppp-fb-box h3 { margin: 0 0 10px; color: #FFFFFF; font-size: 22px; font-weight: 800; }
+  .ppp-fb-box p { margin: 0 auto 20px; max-width: 580px; color: #ECFDF5; font-size: 15px; }
+  .ppp-faq { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+  .ppp-faq details { background: #152D4F; border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 14px 18px; }
+  .ppp-faq summary { font-weight: 700; cursor: pointer; color: #FFFFFF; font-size: 15px; }
+  .ppp-faq details p { margin: 10px 0 0; font-size: 14px; color: #CBD5E1; }
+  .ppp-footer { background: #091526; text-align: center; padding: 20px; font-size: 13px; color: #94A3B8; }
+</style>
 
-    /* HEADER */
-    .ppp-header { position: sticky; top: 0; z-index: 50; background: #091629; border-bottom: 1px solid rgba(163, 230, 53, 0.25); padding: 14px 0; }
-    .ppp-nav-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .ppp-logo { display: flex; align-items: center; gap: 12px; }
-    .ppp-logo-img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #A3E635; background: #091629; }
-    .ppp-logo-title { font-weight: 800; font-size: 17px; color: #FFFFFF; display: block; line-height: 1.1; }
-    .ppp-logo-sub { font-size: 11px; font-weight: 700; letter-spacing: 1.4px; color: #A3E635; text-transform: uppercase; display: block; margin-top: 3px; }
-    .ppp-nav-links { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-    .ppp-nav-links a.nav-link { color: #E2E8F0; font-size: 14px; font-weight: 600; }
-    .ppp-nav-links a.nav-link:hover, .ppp-nav-links a.nav-link.active { color: #A3E635; }
-    .ppp-btn { background: #A3E635; color: #091629 !important; font-weight: 800; font-size: 14px; padding: 11px 22px; border-radius: 999px; display: inline-block; }
-    .ppp-btn-lg { font-size: 16px; padding: 15px 30px; }
+<div class="ppp-wrap">
+  <div class="ppp-nav">
+    <div class="ppp-brand">🏓 PICKLE PIPER <span>PICKED</span></div>
+    <div class="ppp-badge">Est. 2026 • Tagum City</div>
+  </div>
 
-    /* PAGE TOP & SCHEDULE SLOTS */
-    .ppp-page-top { padding: 56px 0 36px; text-align: center; max-width: 720px; margin: 0 auto; }
-    .ppp-eyebrow { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.6px; color: #1E6B52; display: block; margin-bottom: 8px; }
-    .ppp-page-top h1 { font-size: clamp(28px, 4.5vw, 40px); font-weight: 900; color: #0F223D; line-height: 1.15; margin-bottom: 12px; }
-    .ppp-page-top p { color: #475569; font-size: 16px; }
-    .ppp-slots { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; max-width: 900px; margin: 0 auto 36px; }
-    .ppp-slot-card { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 16px; padding: 22px; text-align: center; box-shadow: 0 4px 12px rgba(15, 34, 61, 0.04); }
-    .ppp-slot-card h2 { font-size: 18px; font-weight: 800; color: #0F223D; margin-bottom: 6px; }
-    .ppp-slot-card p { font-size: 14px; color: #475569; }
+  <div class="ppp-hero">
+    <div class="ppp-badge">Community • Energy • Fun</div>
+    <h1>Chill &amp; Beginner-Friendly <span>Pickleball in Tagum City</span></h1>
+    <p>
+      Gusto ka mo-try og pickleball pero maulaw kay bag-o pa ka o wala pay gamit? Welcome kaayo ka diri! Walay pressure, <strong>free loaner paddles</strong> para sa mga wala pa, ug daghang freebies sa atong upcoming <strong>1st Open Play</strong> sa Tagum City!
+    </p>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener" class="ppp-btn">Message Us on Facebook</a>
+  </div>
 
-    /* CTA BANNER */
-    .ppp-cta-section { padding: 0 0 72px; }
-    .ppp-pill { display: inline-block; background: rgba(163, 230, 53, 0.15); border: 1px solid rgba(163, 230, 53, 0.5); color: #A3E635; font-size: 13px; font-weight: 700; padding: 6px 16px; border-radius: 999px; margin-bottom: 16px; }
-    .ppp-cta-box { background: linear-gradient(135deg, #0F223D 0%, #1E6B52 100%); color: #FFFFFF; border: 2px solid #A3E635; border-radius: 24px; padding: 40px 28px; text-align: center; max-width: 860px; margin: 0 auto; box-shadow: 0 12px 30px rgba(9, 22, 41, 0.18); }
-    .ppp-cta-box h2 { font-size: clamp(22px, 3.5vw, 32px); font-weight: 800; margin-bottom: 12px; }
-    .ppp-cta-box p { color: #E2E8F0; font-size: 16px; max-width: 620px; margin: 0 auto 24px; }
-
-    /* FOOTER */
-    .ppp-footer { background: #091629; color: #CBD5E1; padding: 32px 0; border-top: 1px solid rgba(255, 255, 255, 0.1); }
-    .ppp-footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px; }
-    .ppp-footer-brand { font-weight: 800; color: #FFFFFF; }
-    .ppp-footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
-    .ppp-footer-links a { color: #CBD5E1; }
-    .ppp-footer-links a:hover, .ppp-footer-links a.fb-link { color: #A3E635; font-weight: 700; }
-  </style>
-</head>
-<body>
-  <header class="ppp-header">
-    <div class="container ppp-nav-inner">
-      <a href="index.html" class="ppp-logo">
-        <img src="IMG_1085.JPG" alt="Pickle Piper Picked Logo" class="ppp-logo-img" />
-        <div>
-          <span class="ppp-logo-title">PICKLE PIPER PICKED</span>
-          <span class="ppp-logo-sub">Est. 2026 • Tagum City</span>
-        </div>
-      </a>
-      <nav class="ppp-nav-links">
-        <a href="index.html" class="nav-link">About</a>
-        <a href="why-join.html" class="nav-link">Why Join</a>
-        <a href="open-play.html" class="nav-link active">1st Open Play</a>
-        <a href="faq.html" class="nav-link">FAQ</a>
-        <a href="https://www.facebook.com/profile.php?id=61596875205570" target="_blank" rel="noopener" class="ppp-btn">Message on Facebook</a>
-      </nav>
-    </div>
-  </header>
-
-  <section class="ppp-cta-section">
-    <div class="container">
-      <div class="ppp-page-top">
-        <span class="ppp-eyebrow">1st Open Play • Tagum City</span>
-        <h1>Pick Your Preferred Schedule</h1>
-        <p>We are finalizing the court and schedule in Tagum City. Check the target slots below, then message us on Facebook with your preferred time and loaner paddle request.</p>
+  <div class="ppp-section">
+    <h2 class="ppp-title">Why Pickle Piper Picked?</h2>
+    <p class="ppp-sub">Built for first-timers and chill players in Tagum City.</p>
+    <div class="ppp-grid">
+      <div class="ppp-card">
+        <div style="font-size:28px;">🤝</div>
+        <h3>Zero-Pressure Vibe</h3>
+        <p>No strict score-chasing or intimidating crowd—just friendly rallies, laughs, and a welcoming space to get comfortable on the court.</p>
       </div>
-
-      <div class="ppp-slots">
-        <div class="ppp-slot-card">
-          <h2>Friday Night</h2>
-          <p>Chill after-hours rallies and beginner-friendly games in Tagum City.</p>
-        </div>
-        <div class="ppp-slot-card">
-          <h2>Saturday Afternoon</h2>
-          <p>Weekend session with free loaner paddles and welcoming open play.</p>
-        </div>
-        <div class="ppp-slot-card">
-          <h2>Sunday Morning</h2>
-          <p>Fresh morning court time with zero pressure and freebies for attendees.</p>
-        </div>
+      <div class="ppp-card">
+        <div style="font-size:28px;">🏓</div>
+        <h3>Free Loaner Paddles</h3>
+        <p>Don't own a paddle yet? We provide free loaner paddles and balls so you can try the game first before buying your own gear.</p>
       </div>
-
-      <div class="ppp-cta-box">
-        <span class="ppp-pill">Registration &amp; Inquiries on Facebook</span>
-        <h2>Send Your Info on Our Facebook Page</h2>
-        <p>
-          Message us with your name, preferred time slot (Friday Night, Saturday Afternoon, or Sunday Morning), and whether you need a free loaner paddle.
-        </p>
-        <a href="https://www.facebook.com/profile.php?id=61596875205570" target="_blank" rel="noopener" class="ppp-btn ppp-btn-lg">
-          Go to Facebook Page to Send Info
-        </a>
+      <div class="ppp-card">
+        <div style="font-size:28px;">🎁</div>
+        <h3>Gear Giveaways &amp; Freebies</h3>
+        <p>Exciting freebies and giveaways await players joining our upcoming 1st Open Play in Tagum City.</p>
       </div>
     </div>
-  </section>
+  </div>
 
-  <footer class="ppp-footer">
-    <div class="container ppp-footer-inner">
-      <div>
-        <span class="ppp-footer-brand">PICKLE PIPER PICKED</span>
-        <span> • Est. 2026 • Tagum City</span>
-      </div>
-      <div class="ppp-footer-links">
-        <a href="index.html">About</a>
-        <a href="why-join.html">Why Join</a>
-        <a href="open-play.html">1st Open Play</a>
-        <a href="faq.html">FAQ</a>
-        <a href="https://www.facebook.com/profile.php?id=61596875205570" target="_blank" rel="noopener" class="fb-link">Facebook Page</a>
-      </div>
+  <div class="ppp-fb-box">
+    <h3>1st Open Play • Finalizing Schedule on Facebook</h3>
+    <p>Send us a message on our Facebook Page with your name, preferred time slot (Friday Night, Saturday Afternoon, or Sunday Morning), and whether you need a free loaner paddle.</p>
+    <a href="https://www.facebook.com" target="_blank" rel="noopener" class="ppp-btn">Go to Facebook Page to Send Info</a>
+  </div>
+
+  <div class="ppp-section" style="padding-top: 0;">
+    <h2 class="ppp-title">Common Questions</h2>
+    <p class="ppp-sub">Click a question below to see the answer:</p>
+    <div class="ppp-faq">
+      <details>
+        <summary>I've never played pickleball before. Can I still join?</summary>
+        <p>Yes! Pickle Piper Picked is built for beginners and curious first-timers in Tagum City in a relaxed, zero-pressure environment.</p>
+      </details>
+      <details>
+        <summary>What should I bring if I don't have a paddle?</summary>
+        <p>Just wear comfortable athletic clothes and court/rubber shoes, and bring water. Free loaner paddles and balls are available.</p>
+      </details>
+      <details>
+        <summary>How do I share my preferred schedule and paddle request?</summary>
+        <p>Message us directly on our Facebook Page so we can note your preferred schedule and free loaner paddle request.</p>
+      </details>
     </div>
-  </footer>
-</body>
-</html>
+  </div>
+
+  <div class="ppp-footer">
+    © 2026 Pickle Piper Picked • Est. 2026 • Tagum City
+  </div>
+</div>
