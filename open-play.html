@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pickle Piper Picked (Est. 2026) | Beginner-Friendly Pickleball in Panabo & Davao</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            ppp: {
+              navy: '#0F223D',
+              navyDark: '#091629',
+              navyLight: '#183359',
+              teal: '#1E6B52',
+              tealLight: '#28896A',
+              lime: '#A3E635',
+              limeHover: '#BEF264',
+              surface: '#F8FAFC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .court-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(163, 230, 53, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(163, 230, 53, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .accordion-content {
+      transition: max-height 0.3s ease-out, opacity 0.25s ease-out;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 320px;
+      opacity: 1;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(180deg);
+    }
+  </style>
+</head>
+<body class="bg-ppp-surface text-slate-800 antialiased selection:bg-ppp-lime selection:text-ppp-navy">
+
+  <!-- 1. STICKY TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-ppp-navy/95 backdrop-blur-md border-b border-white/10 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-ppp-teal to-ppp-navyLight border-2 border-ppp-lime flex items-center justify-center shadow-md group-hover:scale-105 transition">
+          <svg class="w-6 h-6 text-ppp-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="6" y="2" width="12" height="13" rx="5" fill="rgba(163,230,53,0.18)" />
+            <path d="M12 15v6" stroke-linecap="round" stroke-width="2.5" />
+            <circle cx="16.5" cy="6.5" r="2.2" fill="#FFFFFF" stroke="none" />
+          </svg>
+        </div>
+        <div>
+          <span class="block font-display font-extrabold text-white text-base sm:text-lg tracking-tight leading-none">
+            PICKLE PIPER PICKED
+          </span>
+          <span class="block text-[11px] font-semibold tracking-widest text-ppp-lime uppercase mt-0.5">
+            Est. 2026 • Tagum City
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-200">
+        <a href="#about" class="hover:text-ppp-lime transition">About</a>
+        <a href="#why-join" class="hover:text-ppp-lime transition">Why Join</a>
+        <a href="#open-play" class="hover:text-ppp-lime transition">1st Open Play</a>
+        <a href="#early-bird" class="hover:text-ppp-lime transition">Early-Bird Sign-Up</a>
+        <a href="#faq" class="hover:text-ppp-lime transition">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="#early-bird" class="bg-ppp-lime hover:bg-ppp-limeHover text-ppp-navy font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-full shadow-md shadow-ppp-lime/20 transition transform active:scale-95">
+          Join Early-Bird List
+        </a>
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-white hover:bg-white/10 transition">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-ppp-navyDark border-t border-white/10 px-4 py-4 space-y-2">
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-ppp-lime font-medium">About Us</a>
+      <a href="#why-join" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-ppp-lime font-medium">Why Join</a>
+      <a href="#open-play" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-ppp-lime font-medium">1st Open Play & Poll</a>
+      <a href="#early-bird" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-ppp-lime font-medium">Early-Bird Sign-Up</a>
+      <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-white/10 hover:text-ppp-lime font-medium">FAQ</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="about" class="relative overflow-hidden bg-gradient-to-br from-ppp-navyDark via-ppp-navy to-ppp-teal text-white court-grid-bg">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-ppp-lime/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-ppp-tealLight/25 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 lg:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 bg-white/10 border border-ppp-lime/40 backdrop-blur-sm px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-ppp-lime">
+          <span class="w-2.5 h-2.5 rounded-full bg-ppp-lime animate-ping"></span>
+          <span>1st Open Play: Pre-Launch Registration Open</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] tracking-tight leading-[1.12]">
+          Community. Energy. Fun. — <span class="text-ppp-lime">Chill & Beginner-Friendly</span> Pickleball in Tagum City
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+          Gusto ka mo-try og pickleball pero maulaw kay bag-o pa ka o wala pay gamit? Welcome kaayo ka diri! Walay pressure, <strong class="text-white">free loaner paddles</strong> para sa mga wala pa, ug <strong class="text-ppp-lime">daghan og freebies</strong> nga naghulat sa among upcoming <strong class="text-white">1st Open Play</strong>.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+          <a href="#early-bird" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ppp-lime hover:bg-ppp-limeHover text-ppp-navy font-extrabold text-base px-7 py-4 rounded-2xl shadow-xl shadow-ppp-lime/25 transition transform hover:-translate-y-0.5">
+            <span>Reserve Early-Bird Spot</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61596875205570" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-base px-7 py-4 rounded-2xl backdrop-blur-sm transition">
+            <svg class="w-5 h-5 text-ppp-lime" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z"/>
+            </svg>
+            <span>Follow Facebook Page</span>
+          </a>
+        </div>
+
+        <div class="pt-3 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300">
+          <span class="flex items-center gap-1.5"><span class="text-ppp-lime font-bold">✓</span> No Experience Needed</span>
+          <span class="flex items-center gap-1.5"><span class="text-ppp-lime font-bold">✓</span> Free Paddle Lending</span>
+          <span class="flex items-center gap-1.5"><span class="text-ppp-lime font-bold">✓</span> Panabo & Davao Locals</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="relative bg-ppp-navyDark/80 border border-white/15 rounded-3xl p-6 sm:p-7 shadow-2xl backdrop-blur-md">
+          <div class="absolute -top-3.5 right-6 bg-ppp-lime text-ppp-navy font-extrabold text-xs uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
+            Est. 2026 • Founding Batch
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-ppp-teal to-ppp-navy border border-white/10 p-6 text-center space-y-4">
+            <div class="w-20 h-20 mx-auto rounded-full bg-ppp-navyDark border-4 border-ppp-lime flex items-center justify-center shadow-lg">
+              <svg class="w-11 h-11 text-ppp-lime" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="6" y="2" width="12" height="13" rx="5" fill="rgba(163,230,53,0.2)" />
+                <path d="M12 15v6" stroke-linecap="round" stroke-width="2.5" />
+                <circle cx="16.5" cy="6.5" r="2.2" fill="#FFFFFF" stroke="none" />
+              </svg>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-ppp-lime">Community • Energy • Fun</p>
+              <h2 class="font-display font-extrabold text-2xl text-white mt-1">Pickle Piper Picked</h2>
+              <p class="text-sm text-slate-300 mt-1">Safe, welcoming court sessions for curious beginners & barkadas.</p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 pt-2">
+              <div class="bg-white/10 rounded-xl p-2.5">
+                <span class="block text-lg">🏓</span>
+                <span class="block text-[11px] font-bold text-white mt-0.5">Free Paddle</span>
+              </div>
+              <div class="bg-white/10 rounded-xl p-2.5">
+                <span class="block text-lg">🤝</span>
+                <span class="block text-[11px] font-bold text-white mt-0.5">Zero Pressure</span>
+              </div>
+              <div class="bg-white/10 rounded-xl p-2.5">
+                <span class="block text-lg">🎁</span>
+                <span class="block text-[11px] font-bold text-ppp-lime mt-0.5">Freebies!</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-5 flex items-center justify-between bg-white/5 border border-white/10 rounded-2xl px-4 py-3">
+            <div>
+              <p class="text-xs text-slate-400">Early-Bird Founding List</p>
+              <p class="text-sm font-bold text-white"><span id="heroEarlyBirdCount" class="text-ppp-lime font-extrabold">24</span> Curious Players Ready</p>
+            </div>
+            <a href="#early-bird" class="text-xs font-bold text-ppp-lime hover:underline">Add Name →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. WHY JOIN SECTION -->
+  <section id="why-join" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-ppp-teal bg-ppp-teal/10 px-3.5 py-1.5 rounded-full mb-3">
+        Why Play With Us
+      </span>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ppp-navy">
+        Designed for Beginners Building Confidence
+      </h2>
+      <p class="text-slate-600 mt-3 text-base sm:text-lg">
+        Dili kinahanglan nga pro ka o naay mahal nga gamit para mag-enjoy sa court. Gi-andam namo ang tanan para chill ug lingaw imong unang duwa.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+      <div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <div class="w-14 h-14 rounded-2xl bg-ppp-navy text-ppp-lime flex items-center justify-center text-2xl mb-6 shadow-md">🤝</div>
+        <h3 class="font-display font-extrabold text-xl text-ppp-navy mb-3">Beginner-Friendly & Zero Pressure</h3>
+        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+          Safe, welcoming vibe para sa mga nag-build pa og self-confidence. Walay intimidation o judgment kung ma-miss ang bola—katawa lang ta, singot, ug enjoy sa rallies!
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <div class="w-14 h-14 rounded-2xl bg-ppp-teal text-white flex items-center justify-center text-2xl mb-6 shadow-md">🏓</div>
+        <h3 class="font-display font-extrabold text-xl text-ppp-navy mb-3">Free Loaner Paddles</h3>
+        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+          Wala pa kay paddle? No problem! Naa mi ipahulam nga paddles ug bola nga libre para sa mga mo-apil. Sarili mo na lang ug komportable nga court shoes ang dad-on.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-7 sm:p-8 border-2 border-ppp-lime bg-gradient-to-b from-white to-lime-50/40 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300">
+        <div class="w-14 h-14 rounded-2xl bg-ppp-lime text-ppp-navy flex items-center justify-center text-2xl mb-6 shadow-md">🎁</div>
+        <h3 class="font-display font-extrabold text-xl text-ppp-navy mb-3">Daghan og Freebies!</h3>
+        <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+          Exciting giveaways, welcome perks, ug surprises ang naghulat para sa among <strong class="text-ppp-navy">1st Open Play</strong> players—labi na sa mga naka-lista sa among Early-Bird List!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. INTERACTIVE SCHEDULE POLL -->
+  <section id="open-play" class="py-16 sm:py-20 px-4 sm:px-6 bg-ppp-navy text-white court-grid-bg">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+      <div class="lg:col-span-5 bg-white/5 border border-white/15 rounded-3xl p-7 sm:p-8 flex flex-col justify-between backdrop-blur-sm">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full mb-5">
+            <span>⏳ Pre-Launch Update</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
+            1st Open Play: Finalizing Court & Date
+          </h2>
+          <p class="text-slate-300 mt-4 leading-relaxed text-sm sm:text-base">
+            Nag-coordinate na mi karon para sa pinakanindot ug pinaka-accessible nga court schedule sa <strong class="text-white">Panabo / Davao area</strong>. Gusto namo nga sakto sa inyong bakante nga oras ang atong launching session!
+          </p>
+          <div class="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm">
+            <div class="flex items-start gap-3">
+              <span class="text-ppp-lime font-bold mt-0.5">📍</span>
+              <div>
+                <span class="font-bold text-white block">Target Area:</span>
+                <span class="text-slate-300">Panabo City & Nearby Davao Courts</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <span class="text-ppp-lime font-bold mt-0.5">🎟️</span>
+              <div>
+                <span class="font-bold text-white block">Priority Slots:</span>
+                <span class="text-slate-300">Early-bird registrants get first dibs + guaranteed freebies</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-4">
+          <a href="#early-bird" class="block w-full text-center bg-white/10 hover:bg-ppp-lime hover:text-ppp-navy text-white font-bold py-3.5 px-5 rounded-2xl border border-white/20 transition">
+            Get Notified First When Date Drops ↓
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white text-slate-800 rounded-3xl p-7 sm:p-9 shadow-2xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-ppp-teal bg-ppp-teal/10 px-3 py-1 rounded-full">
+            Live Community Poll
+          </span>
+          <span class="text-xs font-semibold text-slate-500">
+            Total Votes: <strong id="totalVotesCount" class="text-ppp-navy">42</strong>
+          </span>
+        </div>
+        <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-ppp-navy">
+          Unsa inyong preferred schedule para sa 1st Open Play?
+        </h3>
+        <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-6">
+          I-click ang imong pilili sa ubos aron matabangan mi og finalize sa best time slot!
+        </p>
+
+        <div id="pollOptions" class="space-y-3.5">
+          <button type="button" onclick="castVote('friday')" id="btn-friday" class="poll-option w-full text-left relative overflow-hidden rounded-2xl border-2 border-slate-200 hover:border-ppp-teal p-4 transition cursor-pointer">
+            <div id="bar-friday" class="absolute inset-y-0 left-0 bg-ppp-lime/25 transition-all duration-500" style="width: 43%;"></div>
+            <div class="relative flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">❤️</span>
+                <div>
+                  <span class="font-bold text-ppp-navy block text-base">Friday Night</span>
+                  <span class="text-xs text-slate-500">After work / chill Friday vibes (6:00 PM – 9:00 PM)</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <span id="pct-friday" class="font-display font-extrabold text-lg text-ppp-navy">43%</span>
+                <span id="cnt-friday" class="block text-[11px] text-slate-500">18 votes</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" onclick="castVote('saturday')" id="btn-saturday" class="poll-option w-full text-left relative overflow-hidden rounded-2xl border-2 border-slate-200 hover:border-ppp-teal p-4 transition cursor-pointer">
+            <div id="bar-saturday" class="absolute inset-y-0 left-0 bg-ppp-lime/25 transition-all duration-500" style="width: 36%;"></div>
+            <div class="relative flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">👍</span>
+                <div>
+                  <span class="font-bold text-ppp-navy block text-base">Saturday Afternoon</span>
+                  <span class="text-xs text-slate-500">Sakto sa weekend grind (4:00 PM – 7:00 PM)</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <span id="pct-saturday" class="font-display font-extrabold text-lg text-ppp-navy">36%</span>
+                <span id="cnt-saturday" class="block text-[11px] text-slate-500">15 votes</span>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" onclick="castVote('sunday')" id="btn-sunday" class="poll-option w-full text-left relative overflow-hidden rounded-2xl border-2 border-slate-200 hover:border-ppp-teal p-4 transition cursor-pointer">
+            <div id="bar-sunday" class="absolute inset-y-0 left-0 bg-ppp-lime/25 transition-all duration-500" style="width: 21%;"></div>
+            <div class="relative flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">😆</span>
+                <div>
+                  <span class="font-bold text-ppp-navy block text-base">Sunday Morning</span>
+                  <span class="text-xs text-slate-500">Presko ug nindot pang-singot (7:00 AM – 10:00 AM)</span>
+                </div>
+              </div>
+              <div class="text-right">
+                <span id="pct-sunday" class="font-display font-extrabold text-lg text-ppp-navy">21%</span>
+                <span id="cnt-sunday" class="block text-[11px] text-slate-500">9 votes</span>
+              </div>
+            </div>
+          </button>
+        </div>
+
+        <div id="voteFeedback" class="hidden mt-4 p-3.5 rounded-2xl bg-ppp-teal/10 border border-ppp-teal/30 text-ppp-teal text-sm font-semibold flex items-center justify-between">
+          <span id="voteFeedbackText">Salamat sa imong boto!</span>
+          <span class="text-xs bg-ppp-teal text-white px-2.5 py-0.5 rounded-full">Vote Recorded</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. EARLY-BIRD REGISTRATION FORM -->
+  <section id="early-bird" class="py-16 sm:py-24 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden">
+      <div class="bg-gradient-to-r from-ppp-navy to-ppp-teal px-6 sm:px-10 py-8 text-white">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <span class="inline-block bg-ppp-lime text-ppp-navy font-extrabold text-xs uppercase tracking-wider px-3 py-1 rounded-full">
+            VIP Early-Bird List • No Payment Required
+          </span>
+        </div>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl mt-2">
+          Reserve Your Early-Bird Spot! 🏓🎁
+        </h2>
+        <p class="text-slate-200 text-sm sm:text-base mt-1.5">
+          I-lista na imong pangalan para una ka namo ma-message ig naa nay final date & venue—ug ma-reserve daan imong <strong class="text-ppp-lime">free loaner paddle</strong> ug <strong class="text-ppp-lime">freebies</strong>!
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-10">
+        <form id="earlyBirdForm" onsubmit="handleEarlyBirdSubmit(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="playerName" class="block text-sm font-bold text-ppp-navy mb-1.5">
+                Name or Nickname <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="playerName" name="playerName" required placeholder="e.g., Juan / Bea" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-ppp-teal focus:border-ppp-teal transition" />
+            </div>
+
+            <div>
+              <label for="fbContact" class="block text-sm font-bold text-ppp-navy mb-1.5">
+                Facebook Name or Messenger Link <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="fbContact" name="fbContact" required placeholder="e.g., Juan Dela Cruz / m.me/juan" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-ppp-teal focus:border-ppp-teal transition" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div>
+              <label for="expLevel" class="block text-sm font-bold text-ppp-navy mb-1.5">Experience Level</label>
+              <select id="expLevel" name="expLevel" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-ppp-teal focus:border-ppp-teal transition">
+                <option value="Complete Beginner / First Time">Complete Beginner / First Time</option>
+                <option value="Tried a Few Times">Tried a Few Times</option>
+                <option value="Casual Player">Casual Player</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="needPaddle" class="block text-sm font-bold text-ppp-navy mb-1.5">Needs Free Loaner Paddle?</label>
+              <select id="needPaddle" name="needPaddle" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-ppp-teal focus:border-ppp-teal transition">
+                <option value="Yes, please! (Free Loan)">Yes, please! (Free Loan)</option>
+                <option value="No, I have my own">No, I have my own</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="prefSched" class="block text-sm font-bold text-ppp-navy mb-1.5">Preferred Schedule</label>
+              <select id="prefSched" name="prefSched" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-ppp-teal focus:border-ppp-teal transition">
+                <option value="Friday Night">Friday Night</option>
+                <option value="Saturday Afternoon">Saturday Afternoon</option>
+                <option value="Sunday Morning">Sunday Morning</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="barkadaNote" class="block text-sm font-bold text-ppp-navy mb-1.5">
+              May kauban ka nga barkada o questions? <span class="text-slate-400 font-normal">(Optional)</span>
+            </label>
+            <input type="text" id="barkadaNote" name="barkadaNote" placeholder="e.g., Dalawa mi mag-apil, pareho walay paddle!" class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-slate-800 focus:outline-none focus:ring-2 focus:ring-ppp-teal focus:border-ppp-teal transition" />
+          </div>
+
+          <button type="submit" class="w-full bg-ppp-lime hover:bg-ppp-limeHover text-ppp-navy font-extrabold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg shadow-ppp-lime/30 transition transform active:scale-[0.99] cursor-pointer">
+            Join Early-Bird List & Claim Freebies Priority 🏓
+          </button>
+        </form>
+
+        <div id="earlyBirdConfirmation" class="hidden text-center py-6 space-y-5">
+          <div class="w-16 h-16 mx-auto rounded-full bg-ppp-lime text-ppp-navy flex items-center justify-center text-3xl shadow-md">🎉</div>
+          <div>
+            <span class="inline-block bg-ppp-navy text-ppp-lime font-extrabold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full">
+              VIP Early-Bird Pass Confirmed
+            </span>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-ppp-navy mt-3">
+              Salamat, <span id="confirmName" class="text-ppp-teal">Player</span>! Naka-lista na ka!
+            </h3>
+            <p class="text-slate-600 text-sm sm:text-base max-w-lg mx-auto mt-2">
+              I-message ka namo sa Facebook/Messenger (<strong id="confirmFb" class="text-ppp-navy"></strong>) sa dili pa namo i-open sa public ang slots para sa 1st Open Play.
+            </p>
+          </div>
+
+          <div class="max-w-md mx-auto bg-slate-50 border-2 border-dashed border-ppp-teal/40 rounded-3xl p-5 text-left space-y-2.5">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+              <span class="text-xs font-bold uppercase text-slate-400">Early-Bird Queue #</span>
+              <span id="confirmQueueNum" class="font-display font-extrabold text-xl text-ppp-navy">#PPP-025</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-500">Level:</span>
+              <span id="confirmLevel" class="font-bold text-ppp-navy">Complete Beginner / First Time</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-500">Loaner Paddle:</span>
+              <span id="confirmPaddle" class="font-bold text-ppp-teal">Yes, please! (Free Loan)</span>
+            </div>
+            <div class="flex justify-between text-sm">
+              <span class="text-slate-500">Preferred Schedule:</span>
+              <span id="confirmSched" class="font-bold text-ppp-navy">Friday Night</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="resetEarlyBirdForm()" class="text-sm font-bold text-ppp-teal hover:underline cursor-pointer">
+            Register another barkada member →
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ ACCORDION -->
+  <section id="faq" class="py-16 sm:py-20 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-ppp-teal bg-ppp-teal/10 px-3.5 py-1.5 rounded-full mb-3">
+        Got Questions?
+      </span>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-ppp-navy">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <div class="space-y-3.5">
+      <div class="accordion-item bg-white rounded-2xl border border-slate-200 px-6 py-4">
+        <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between text-left font-bold text-ppp-navy cursor-pointer">
+          <span>Wala pa gyud ko kasulay og pickleball. Pwede ko mo-apil?</span>
+          <span class="accordion-icon transition-transform duration-200 ml-4">▼</span>
+        </button>
+        <div class="accordion-content">
+          <p class="pt-3 text-sm sm:text-base text-slate-600">
+            Oo kaayo! Para gyud ni sa mga beginners ug curious pa sa dula. Walay pressure—mag-guide mi para mag-enjoy ka sa imong unang rally.
+          </p>
+        </div>
+      </div>
+
+      <div class="accordion-item bg-white rounded-2xl border border-slate-200 px-6 py-4">
+        <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between text-left font-bold text-ppp-navy cursor-pointer">
+          <span>Unsa akong dad-on kung wala koy paddle o bola?</span>
+          <span class="accordion-icon transition-transform duration-200 ml-4">▼</span>
+        </button>
+        <div class="accordion-content">
+          <p class="pt-3 text-sm sm:text-base text-slate-600">
+            Komportable nga sportswear, rubber/court shoes, ug tubig lang ang dad-a. Naa mi libreng loaner paddles ug balls sa session.
+          </p>
+        </div>
+      </div>
+
+      <div class="accordion-item bg-white rounded-2xl border border-slate-200 px-6 py-4">
+        <button type="button" onclick="toggleAccordion(this)" class="w-full flex items-center justify-between text-left font-bold text-ppp-navy cursor-pointer">
+          <span>Kanus-a ug asa ang 1st Open Play?</span>
+          <span class="accordion-icon transition-transform duration-200 ml-4">▼</span>
+        </button>
+        <div class="accordion-content">
+          <p class="pt-3 text-sm sm:text-base text-slate-600">
+            Nag-gather pa mi sa preferred schedule ug court options sa Panabo / Davao area. Ang mga naka-lista sa Early-Bird List ang unang ma-notify.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer class="bg-ppp-navyDark text-slate-300 py-10 px-4 sm:px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-sm">
+      <div>
+        <strong class="text-white font-display">PICKLE PIPER PICKED</strong> • Est. 2026 • Panabo & Davao
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#early-bird" class="hover:text-ppp-lime transition">Early-Bird List</a>
+        <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="hover:text-ppp-lime transition">Facebook Page</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let earlyBirdCount = 24;
+    const pollVotes = { friday: 18, saturday: 15, sunday: 9 };
+    let userVoted = false;
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function toggleAccordion(btn) {
+      btn.closest('.accordion-item').classList.toggle('active');
+    }
+
+    function castVote(option) {
+      if (!userVoted) {
+        pollVotes[option] += 1;
+        userVoted = true;
+      }
+      const total = pollVotes.friday + pollVotes.saturday + pollVotes.sunday;
+      document.getElementById('totalVotesCount').textContent = total;
+
+      ['friday', 'saturday', 'sunday'].forEach((key) => {
+        const pct = Math.round((pollVotes[key] / total) * 100);
+        document.getElementById(`bar-${key}`).style.width = `${pct}%`;
+        document.getElementById(`pct-${key}`).textContent = `${pct}%`;
+        document.getElementById(`cnt-${key}`).textContent = `${pollVotes[key]} votes`;
+      });
+
+      const labels = {
+        friday: 'Friday Night',
+        saturday: 'Saturday Afternoon',
+        sunday: 'Sunday Morning'
+      };
+      document.getElementById('voteFeedbackText').textContent = `Salamat sa imong boto para sa ${labels[option]}!`;
+      document.getElementById('voteFeedback').classList.remove('hidden');
+    }
+
+    function handleEarlyBirdSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('playerName').value.trim();
+      const fb = document.getElementById('fbContact').value.trim();
+      const level = document.getElementById('expLevel').value;
+      const paddle = document.getElementById('needPaddle').value;
+      const sched = document.getElementById('prefSched').value;
+
+      earlyBirdCount += 1;
+      document.getElementById('heroEarlyBirdCount').textContent = earlyBirdCount;
+
+      document.getElementById('confirmName').textContent = name;
+      document.getElementById('confirmFb').textContent = fb;
+      document.getElementById('confirmQueueNum').textContent = `#PPP-${String(earlyBirdCount).padStart(3, '0')}`;
+      document.getElementById('confirmLevel').textContent = level;
+      document.getElementById('confirmPaddle').textContent = paddle;
+      document.getElementById('confirmSched').textContent = sched;
+
+      document.getElementById('earlyBirdForm').classList.add('hidden');
+      document.getElementById('earlyBirdConfirmation').classList.remove('hidden');
+    }
+
+    function resetEarlyBirdForm() {
+      document.getElementById('earlyBirdForm').reset();
+      document.getElementById('earlyBirdConfirmation').classList.add('hidden');
+      document.getElementById('earlyBirdForm').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
